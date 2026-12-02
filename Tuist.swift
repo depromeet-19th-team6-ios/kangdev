@@ -1,3 +1,7 @@
 import ProjectDescription
 
-let tuist = Tuist()
+let tuist = Tuist(
+    project: .tuist(
+        generationOptions: .options(disablePackageVersionLocking: true)
+    )
+)

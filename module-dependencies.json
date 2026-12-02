@@ -1,0 +1,248 @@
+{
+  "sources": [
+    "tuist graph --format json",
+    "swift package dump-package"
+  ],
+  "nodes": {
+    "Data/Data": {
+      "name": "Data",
+      "package": "Data",
+      "kind": "target"
+    },
+    "Data/DataBudget": {
+      "name": "DataBudget",
+      "package": "Data",
+      "kind": "target"
+    },
+    "Data/DataExpense": {
+      "name": "DataExpense",
+      "package": "Data",
+      "kind": "target"
+    },
+    "Domain/Domain": {
+      "name": "Domain",
+      "package": "Domain",
+      "kind": "target"
+    },
+    "Domain/DomainBudget": {
+      "name": "DomainBudget",
+      "package": "Domain",
+      "kind": "target"
+    },
+    "Domain/DomainExpense": {
+      "name": "DomainExpense",
+      "package": "Domain",
+      "kind": "target"
+    },
+    "DomainInterface/DomainInterface": {
+      "name": "DomainInterface",
+      "package": "DomainInterface",
+      "kind": "target"
+    },
+    "DomainInterface/DomainBudgetInterface": {
+      "name": "DomainBudgetInterface",
+      "package": "DomainInterface",
+      "kind": "target"
+    },
+    "DomainInterface/DomainExpenseInterface": {
+      "name": "DomainExpenseInterface",
+      "package": "DomainInterface",
+      "kind": "target"
+    },
+    "Features/Feature": {
+      "name": "Feature",
+      "package": "Features",
+      "kind": "target"
+    },
+    "Features/FeatureBudget": {
+      "name": "FeatureBudget",
+      "package": "Features",
+      "kind": "target"
+    },
+    "Features/FeatureExpense": {
+      "name": "FeatureExpense",
+      "package": "Features",
+      "kind": "target"
+    },
+    "Features/FeatureOnboarding": {
+      "name": "FeatureOnboarding",
+      "package": "Features",
+      "kind": "target"
+    },
+    "External/Dependencies": {
+      "name": "Dependencies",
+      "package": "External",
+      "kind": "external"
+    },
+    "External/ComposableArchitecture": {
+      "name": "ComposableArchitecture",
+      "package": "External",
+      "kind": "external"
+    },
+    "App/ExpenseTracker": {
+      "name": "ExpenseTracker",
+      "package": "App / Demos",
+      "kind": "app"
+    },
+    "App/FeatureExpenseDemoApp": {
+      "name": "FeatureExpenseDemoApp",
+      "package": "App / Demos",
+      "kind": "app"
+    },
+    "App/FeatureOnboardingDemoApp": {
+      "name": "FeatureOnboardingDemoApp",
+      "package": "App / Demos",
+      "kind": "app"
+    }
+  },
+  "edges": [
+    {
+      "from": "App/ExpenseTracker",
+      "to": "Data/Data"
+    },
+    {
+      "from": "App/ExpenseTracker",
+      "to": "Domain/Domain"
+    },
+    {
+      "from": "App/ExpenseTracker",
+      "to": "DomainInterface/DomainInterface"
+    },
+    {
+      "from": "App/ExpenseTracker",
+      "to": "Features/Feature"
+    },
+    {
+      "from": "App/FeatureExpenseDemoApp",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "App/FeatureExpenseDemoApp",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "App/FeatureExpenseDemoApp",
+      "to": "External/ComposableArchitecture"
+    },
+    {
+      "from": "App/FeatureExpenseDemoApp",
+      "to": "Features/FeatureExpense"
+    },
+    {
+      "from": "App/FeatureOnboardingDemoApp",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "App/FeatureOnboardingDemoApp",
+      "to": "External/ComposableArchitecture"
+    },
+    {
+      "from": "App/FeatureOnboardingDemoApp",
+      "to": "Features/FeatureOnboarding"
+    },
+    {
+      "from": "Data/Data",
+      "to": "Data/DataBudget"
+    },
+    {
+      "from": "Data/Data",
+      "to": "Data/DataExpense"
+    },
+    {
+      "from": "Data/DataBudget",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "Data/DataExpense",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "Domain/Domain",
+      "to": "Domain/DomainBudget"
+    },
+    {
+      "from": "Domain/Domain",
+      "to": "Domain/DomainExpense"
+    },
+    {
+      "from": "Domain/DomainBudget",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "Domain/DomainBudget",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "Domain/DomainExpense",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "DomainInterface/DomainBudgetInterface",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "DomainInterface/DomainBudgetInterface",
+      "to": "External/Dependencies"
+    },
+    {
+      "from": "DomainInterface/DomainExpenseInterface",
+      "to": "External/Dependencies"
+    },
+    {
+      "from": "DomainInterface/DomainInterface",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "DomainInterface/DomainInterface",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "Features/Feature",
+      "to": "External/ComposableArchitecture"
+    },
+    {
+      "from": "Features/Feature",
+      "to": "Features/FeatureBudget"
+    },
+    {
+      "from": "Features/Feature",
+      "to": "Features/FeatureExpense"
+    },
+    {
+      "from": "Features/Feature",
+      "to": "Features/FeatureOnboarding"
+    },
+    {
+      "from": "Features/FeatureBudget",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "Features/FeatureBudget",
+      "to": "External/ComposableArchitecture"
+    },
+    {
+      "from": "Features/FeatureExpense",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "Features/FeatureExpense",
+      "to": "DomainInterface/DomainExpenseInterface"
+    },
+    {
+      "from": "Features/FeatureExpense",
+      "to": "External/ComposableArchitecture"
+    },
+    {
+      "from": "Features/FeatureExpense",
+      "to": "Features/FeatureBudget"
+    },
+    {
+      "from": "Features/FeatureOnboarding",
+      "to": "DomainInterface/DomainBudgetInterface"
+    },
+    {
+      "from": "Features/FeatureOnboarding",
+      "to": "External/ComposableArchitecture"
+    }
+  ]
+}
