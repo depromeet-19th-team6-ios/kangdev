@@ -16,14 +16,12 @@ let project = Project(
                 "UILaunchStoryboardName": "LaunchScreen"
             ]),
             sources: ["Sources/**"],
-            resources: ["../Resources/LaunchScreen.storyboard"],
+            resources: ["Resources/**"],
             dependencies: [
-                .external(name: "ComposableArchitecture"),
                 .project(target: "Data", path: "../Data"),
                 .project(target: "Domain", path: "../Domain"),
-                .project(target: "DomainInterface", path: "../Domain"),
-                .project(target: "FeatureExpense", path: "../Feature/Expense"),
-                .project(target: "FeatureOnboarding", path: "../Feature/Onboarding")
+                .project(target: "DomainInterface", path: "../DomainInterface"),
+                .project(target: "Feature", path: "../Feature")
             ]
         )
     ]

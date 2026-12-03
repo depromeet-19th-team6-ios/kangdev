@@ -1,7 +1,5 @@
-import ComposableArchitecture
 import DomainInterface
-import FeatureExpense
-import FeatureOnboarding
+import Feature
 import SwiftUI
 
 @Reducer
