@@ -1,7 +1,7 @@
-import ComposableArchitecture
 import Data
 import Domain
 import DomainInterface
+import Feature
 import SwiftUI
 
 @main
@@ -11,8 +11,8 @@ struct ExpenseTrackerApp: App {
             AppView(store: Store(initialState: AppFeature.State(), reducer: {
                 AppFeature()
             }, withDependencies: {
-                let budgetRepository = BudgetRepositoryImpl()
-                let expenseRepository = ExpenseRepositoryImpl()
+                let budgetRepository = BudgetRepositoryImpl(contextProvider: Persistence.context)
+                let expenseRepository = ExpenseRepositoryImpl(contextProvider: Persistence.context)
                 let loadBudgetUseCase = LoadBudgetUseCaseImpl(repository: budgetRepository)
                 let loadExpensesUseCase = LoadExpensesUseCaseImpl(repository: expenseRepository)
                 $0.exceedsBudgetUseCase = ExceedsBudgetUseCaseImpl(

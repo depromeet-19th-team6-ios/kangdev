@@ -6,25 +6,36 @@ let project = Project(
         .target(
             name: "Domain",
             destinations: [.iPhone],
-            product: .framework,
+            product: .staticLibrary,
             bundleId: "com.example.expensetracker.domain",
             deploymentTargets: .iOS("18.0"),
-            infoPlist: .default,
-            sources: ["Sources/**"],
+            sources: ["Sources/Domain/**"],
             dependencies: [
-                .target(name: "DomainInterface")
+                .target(name: "DomainBudget"),
+                .target(name: "DomainExpense")
             ]
         ),
         .target(
-            name: "DomainInterface",
+            name: "DomainBudget",
             destinations: [.iPhone],
-            product: .framework,
-            bundleId: "com.example.expensetracker.domaininterface",
+            product: .staticLibrary,
+            bundleId: "com.example.expensetracker.domain.budget",
             deploymentTargets: .iOS("18.0"),
-            infoPlist: .default,
-            sources: ["Interface/**"],
+            sources: ["Sources/DomainBudget/**"],
             dependencies: [
-                .external(name: "ComposableArchitecture")
+                .project(target: "DomainBudgetInterface", path: "../DomainInterface"),
+                .project(target: "DomainExpenseInterface", path: "../DomainInterface")
+            ]
+        ),
+        .target(
+            name: "DomainExpense",
+            destinations: [.iPhone],
+            product: .staticLibrary,
+            bundleId: "com.example.expensetracker.domain.expense",
+            deploymentTargets: .iOS("18.0"),
+            sources: ["Sources/DomainExpense/**"],
+            dependencies: [
+                .project(target: "DomainExpenseInterface", path: "../DomainInterface")
             ]
         )
     ]
